@@ -20,6 +20,7 @@ Route::get('/services', [PageController::class, 'services'])->name('services');
 Route::get('/practice-automation-audit', [PageController::class, 'audit'])->name('audit');
 Route::get('/how-it-works', [PageController::class, 'howItWorks'])->name('how-it-works');
 Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+Route::get('/hours-audit-calculator', [PageController::class, 'hoursAuditCalculator'])->name('calculator');
 Route::get('/book-a-discovery-call', [PageController::class, 'discoveryCall'])->name('discovery-call');
 
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights.index');

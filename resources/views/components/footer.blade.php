@@ -32,6 +32,7 @@
                     <li><a href="{{ route('services') }}" class="text-body-sm text-muted hover:text-on-surface">Workflow Assessment</a></li>
                     <li><a href="{{ route('services') }}" class="text-body-sm text-muted hover:text-on-surface">Hours-Leakage Analysis</a></li>
                     <li><a href="{{ route('services') }}" class="text-body-sm text-muted hover:text-on-surface">Automation Roadmap</a></li>
+                    <li><a href="{{ route('calculator') }}" class="text-body-sm text-muted hover:text-on-surface">Hours Audit Calculator</a></li>
                     <li><a href="{{ route('discovery-call') }}" class="text-body-sm text-muted hover:text-on-surface">Book a Discovery Call</a></li>
                 </ul>
             </div>

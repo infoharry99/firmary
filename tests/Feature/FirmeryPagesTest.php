@@ -21,6 +21,7 @@ class FirmeryPagesTest extends TestCase
             '/practice-automation-audit' => 'Your Practice Automation Audit.',
             '/how-it-works' => 'A Clear Process. Practical Recommendations. No Pressure.',
             '/pricing' => 'Practice Automation Audit Pricing',
+            '/hours-audit-calculator' => 'The Hours Audit Calculator.',
             '/book-a-discovery-call' => 'Book a Free 20-Minute Discovery Call.',
             '/insights' => 'Insights for UK Accountancy Practices',
             '/insights/five-administrative-workflows-accountancy-practices-should-review' => 'Five Administrative Workflows Accountancy Practices Should Review',

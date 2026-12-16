@@ -36,6 +36,11 @@ class PageController extends Controller
         return view('pages.pricing');
     }
 
+    public function hoursAuditCalculator(): View
+    {
+        return view('pages.hours-audit-calculator');
+    }
+
     public function discoveryCall(): View
     {
         return view('pages.discovery-call');
