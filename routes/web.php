@@ -7,9 +7,12 @@ use App\Http\Controllers\Admin\InsightController as AdminInsightController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\InsightsController;
 use App\Http\Controllers\PageController;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
@@ -47,7 +50,13 @@ Route::get('/migrate', function (Request $request) {
         'status' => 'ok',
         'output' => trim($output),
     ]);
-})->name('migrate');
+})
+    ->withoutMiddleware([
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
+    ])
+    ->name('migrate');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
