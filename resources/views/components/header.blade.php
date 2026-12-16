@@ -6,6 +6,7 @@
         ['label' => 'Practice Automation Audit', 'route' => 'audit', 'active' => request()->routeIs('audit')],
         ['label' => 'How It Works', 'route' => 'how-it-works', 'active' => request()->routeIs('how-it-works')],
         ['label' => 'Pricing', 'route' => 'pricing', 'active' => request()->routeIs('pricing')],
+        ['label' => 'Calculator', 'route' => 'calculator', 'active' => request()->routeIs('calculator')],
         ['label' => 'Insights', 'route' => 'insights.*', 'url' => route('insights.index'), 'active' => request()->routeIs('insights.*')],
         ['label' => 'Contact', 'route' => 'contact.show', 'active' => request()->routeIs('contact.*')],
     ];
@@ -17,7 +18,7 @@
             <span class="font-headline text-headline-sm lg:text-headline-md text-primary tracking-tight uppercase">Firmery</span>
         </a>
 
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-4 xl:gap-6">
             @foreach ($navItems as $item)
                 <a href="{{ $item['url'] ?? route($item['route']) }}"
                    class="{{ $item['active'] ? 'text-on-surface border-b-2 border-rust-action py-1' : 'text-muted hover:text-on-surface transition-colors duration-state-change' }}">
