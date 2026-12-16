@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Services — Firmery')
+@section('meta_description', 'Firmery consulting services for UK accountancy practices: Workflow Assessment, Hours-Leakage Analysis, Automation Opportunity Ranking, and Automation Roadmaps.')
 
 @section('content')
     <!-- HERO -->

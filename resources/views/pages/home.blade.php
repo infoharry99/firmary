@@ -1,6 +1,31 @@
 @extends('layouts.app')
 
 @section('title', 'Firmery — Business Automation Consultancy for UK Accountancy Practices')
+@section('meta_description', 'Firmery helps UK accountancy practices identify administrative hours leakage and prioritise practical workflow automation. Book a Practice Automation Audit from £997.')
+
+@push('schema')
+@php
+    $homeSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            ['@type' => 'Question', 'name' => 'What is a Practice Automation Audit?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'It is a paid, structured assessment of your accountancy practice\'s workflows, producing a 3–4 page written report that identifies time leakage and ranks your top three automation opportunities.']],
+            ['@type' => 'Question', 'name' => 'Who is the audit for?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'UK accountancy practices—from sole practitioners to multi-department firms—that want an objective, documented view of repetitive admin before investing in automation.']],
+            ['@type' => 'Question', 'name' => 'How long is the interview?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'The structured video interview lasts 90 minutes and is conducted with the managing partner and operations lead.']],
+            ['@type' => 'Question', 'name' => 'What information do you need?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'An overview of your current tools, team structure, and how key workflows—such as onboarding, document chasing, and deadline tracking—are handled day to day.']],
+            ['@type' => 'Question', 'name' => 'Do we need to provide system credentials?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. Read-only access can be helpful if you wish to share it, but Firmery does not require system credentials during the audit phase.']],
+            ['@type' => 'Question', 'name' => 'How quickly will we receive the report?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Within five working days of completing the 90-minute structured interview.']],
+            ['@type' => 'Question', 'name' => 'What does the report include?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Practice profile, interview details, headline statistics, hours-leakage analysis, top three ranked opportunities, tier recommendation, credit mechanism, and next steps.']],
+            ['@type' => 'Question', 'name' => 'Is the audit refundable?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. Practice Automation Audits are paid prior to the interview and are non-refundable.']],
+            ['@type' => 'Question', 'name' => 'Can the audit fee be credited towards setup?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. The audit fee can be credited in full or in part towards implementation setup if you proceed within 30 days of receiving the report, subject to the applicable arrangement.']],
+            ['@type' => 'Question', 'name' => 'Do we need to sign a retainer?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. There is no minimum retainer and no mandatory ongoing contract.']],
+            ['@type' => 'Question', 'name' => 'Can we book a discovery call before paying?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. You can book a free 20-minute Discovery Call first to discuss your practice and confirm whether the audit is the right fit.']],
+            ['@type' => 'Question', 'name' => 'What happens after the walkthrough?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'If additional opportunities emerge during the 30-minute walkthrough, the report can be updated. From there, you decide whether to implement internally or engage Firmery for setup.']],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($homeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- SECTION 01: HERO -->

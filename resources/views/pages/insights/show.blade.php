@@ -1,6 +1,40 @@
 @extends('layouts.app')
 
 @section('title', $article->title . ' — Firmery Insights')
+@section('meta_description', $article->excerpt)
+@section('og_type', 'article')
+@section('og_image', asset('images/workflow-review.jpg'))
+
+@push('schema')
+@php
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Article',
+                'headline' => $article->title,
+                'description' => $article->excerpt,
+                'articleSection' => $article->category,
+                'datePublished' => $article->published_at->toIso8601String(),
+                'dateModified' => $article->updated_at->toIso8601String(),
+                'image' => asset('images/workflow-review.jpg'),
+                'author' => ['@type' => 'Organization', 'name' => 'Firmery Editorial'],
+                'publisher' => ['@id' => url('/') . '#organization'],
+                'mainEntityOfPage' => url()->current(),
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Insights', 'item' => route('insights.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title, 'item' => url()->current()],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <article class="bg-surface border-b border-outline py-12 lg:py-16">

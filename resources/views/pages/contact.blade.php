@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Firmery')
+@section('meta_description', 'Contact Firmery (020 4600 7602 · azeem@firmery.co.uk) to request a Practice Automation Audit invoice or arrange a free 20-minute Discovery Call.')
 
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'About Firmery — Business Automation Consultancy')
+@section('meta_description', 'Firmery (Azeem Automations Ltd.) is a specialist UK business automation consultancy for accountancy practices, using an audit-first methodology.')
+@section('og_image', asset('images/workflow-review.jpg'))
 
 @section('content')
     <!-- HERO -->

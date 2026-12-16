@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Book a Free 20-Minute Discovery Call — Firmery')
+@section('meta_description', 'Book a free 20-minute Discovery Call with Firmery to discuss your UK accountancy practice workflows and confirm whether the Practice Automation Audit is right for you.')
 
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

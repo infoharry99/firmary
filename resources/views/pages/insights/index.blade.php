@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Insights — Firmery')
+@section('meta_description', 'Practical guides and insights for UK accountancy practices on workflow optimisation, document chasing, client onboarding, and automation prioritisation.')
 
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

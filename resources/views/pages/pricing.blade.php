@@ -1,6 +1,34 @@
 @extends('layouts.app')
 
 @section('title', 'Pricing — Firmery')
+@section('meta_description', 'Transparent tier-based pricing for Firmery Practice Automation Audits: Starter (£997, 1–2 staff), Pro (£1,497, 3–10 staff), and Scale (£1,997, 11+ staff). Save 10% upfront or pay in 3 instalments.')
+
+@push('schema')
+@php
+    $pricingSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'OfferCatalog',
+                'name' => 'Practice Automation Audit Pricing Tiers',
+                'itemListElement' => [
+                    ['@type' => 'Offer', 'name' => 'Starter Tier (1–2 staff)', 'price' => '997', 'priceCurrency' => 'GBP', 'description' => 'Standard £997, or £897 upfront (10% discount), or 3 instalments.'],
+                    ['@type' => 'Offer', 'name' => 'Pro Tier (3–10 staff)', 'price' => '1497', 'priceCurrency' => 'GBP', 'description' => 'Standard £1,497, or £1,347 upfront (10% discount), or 3 instalments.'],
+                    ['@type' => 'Offer', 'name' => 'Scale Tier (11+ staff)', 'price' => '1997', 'priceCurrency' => 'GBP', 'description' => 'Standard £1,997, or £1,797 upfront (10% discount), or 3 instalments.'],
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Pricing', 'item' => route('pricing')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($pricingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

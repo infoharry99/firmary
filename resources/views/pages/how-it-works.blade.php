@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'How It Works — Firmery')
+@section('meta_description', 'See how Firmery\'s four-stage Practice Automation Audit works: Book & Pay, 90-Minute Structured Interview, 3–4 Page PDF Report in 5 working days, and 30-Minute Walkthrough.')
 
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

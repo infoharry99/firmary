@@ -1,6 +1,23 @@
 @extends('layouts.app')
 
 @section('title', 'Hours Audit Calculator — Firmery')
+@section('meta_description', 'Estimate how many administrative hours your UK accountancy practice loses each month and calculate the indicative value of reclaiming capacity.')
+
+@push('schema')
+@php
+    $calcSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebApplication',
+        'name' => 'Firmery Hours Audit Calculator',
+        'url' => route('calculator'),
+        'applicationCategory' => 'BusinessApplication',
+        'operatingSystem' => 'Any',
+        'description' => 'Interactive calculator for UK accountancy practices to estimate monthly admin hours leakage and net capacity reclaimed.',
+        'provider' => ['@id' => url('/') . '#organization'],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($calcSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <style>

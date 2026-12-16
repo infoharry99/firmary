@@ -1,6 +1,40 @@
 @extends('layouts.app')
 
 @section('title', 'Practice Automation Audit — Firmery')
+@section('meta_description', 'A paid, structured Practice Automation Audit for UK accountancy practices: 90-minute interview, hours-leakage analysis, top three ranked opportunities, and a 3–4 page written PDF report in 5 working days.')
+@section('og_image', asset('images/workflow-review.jpg'))
+
+@push('schema')
+@php
+    $auditSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Service',
+                'name' => 'Practice Automation Audit',
+                'provider' => ['@id' => url('/') . '#organization'],
+                'areaServed' => 'United Kingdom',
+                'description' => 'Structured 90-minute workflow interview, monthly hours-leakage analysis, top three ranked automation opportunities, 3–4 page PDF report in 5 working days, and 30-minute walkthrough call.',
+                'offers' => [
+                    '@type' => 'AggregateOffer',
+                    'priceCurrency' => 'GBP',
+                    'lowPrice' => '897',
+                    'highPrice' => '1997',
+                    'offerCount' => '3',
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Practice Automation Audit', 'item' => route('audit')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($auditSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- HERO SECTION -->
