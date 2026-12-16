@@ -90,4 +90,15 @@ class FirmeryPagesTest extends TestCase
         $response->assertStatus(200)
             ->assertJson(['status' => 'ok']);
     }
+
+    public function test_seed_route_seeds_admin_and_insights(): void
+    {
+        $response = $this->get('/seed');
+
+        $response->assertStatus(200)
+            ->assertJson(['status' => 'ok']);
+
+        $this->assertDatabaseHas('users', ['email' => 'azeem@firmery.co.uk']);
+        $this->assertDatabaseHas('insights', ['slug' => 'five-administrative-workflows-accountancy-practices-should-review']);
+    }
 }

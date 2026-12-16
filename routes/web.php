@@ -58,6 +58,26 @@ Route::get('/migrate', function (Request $request) {
     ])
     ->name('migrate');
 
+Route::get('/seed', function (Request $request) {
+    $expectedKey = env('MIGRATE_KEY');
+    if ($expectedKey && $request->query('key') !== $expectedKey) {
+        abort(403, 'Invalid migration key.');
+    }
+
+    Artisan::call('db:seed', ['--force' => true]);
+
+    return response()->json([
+        'status' => 'ok',
+        'output' => trim(Artisan::output()),
+    ]);
+})
+    ->withoutMiddleware([
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        ValidateCsrfToken::class,
+    ])
+    ->name('seed');
+
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
