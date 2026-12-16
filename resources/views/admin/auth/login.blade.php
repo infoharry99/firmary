@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/firmery.css') }}">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex items-center justify-center p-5">
     <div class="w-full max-w-md bg-surface-elevated border border-outline rounded-lg p-8 flex flex-col gap-6">
