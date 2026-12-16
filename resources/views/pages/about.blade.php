@@ -19,7 +19,7 @@
                 </div>
                 <div class="lg:col-span-5">
                     <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHttuNSGmC7f9uK3rhx3ccv8poNLScU9NqkhtUc31W5rZm07PgyrVv4ikLfHHHDb4SuLzhKHa5_tCtYsXnMcArKmTyKOCdv03tE14NWxdggzHNnQ6nTmKAFyV3vKglnhZGSILnhF4HnipVRqUNx4ua_oTEC6HO89bIQKUgFBzC96BWKThvjXeodTdk_v6IQGmoqnCExHTFpgIK2Ja0Doxmis1IjWlU_i3XkZVLmpP-x_STPfOdSIhTXiD-NyCcNGwE" alt="Firmery consultancy workflow review session" class="w-full h-64 object-cover">
+                        <img src="{{ asset('images/workflow-review.jpg') }}" alt="Firmery consultancy workflow review session" class="w-full h-64 object-cover">
                     </div>
                 </div>
             </div>

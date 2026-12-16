@@ -43,7 +43,7 @@
             <!-- RIGHT COLUMN: EDITORIAL IMAGE + AUDIT REPORT PREVIEW -->
             <div class="lg:col-span-5 flex flex-col gap-4">
                 <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_L_Vs0vPOW4rw1K-bs4yriOkTn70k1qIMW4hdaIiDpSoqKdOOQhb__zMpelWZGXUZOfAhxVaZJzudC955QQk7-SMlckNvKh-UCQoxc3T3iLD60e_qcg83vvqKkYvpp_1st1cROlN0aek8Oq59u8xxfonxLKPP91uB9PHh6sObzAV6a-2aZgV6SFlOKKWzvxOFlwcDb8xydQrLQ-IeQ4xENmEdyhIPWak_R1Ily2kb5ceQEjQPZK1K4z68jgpOEJDY" alt="Sunlit UK accountancy consultancy desk with bound audit report" class="w-full h-56 lg:h-64 object-cover">
+                    <img src="{{ asset('images/hero-desk.jpg') }}" alt="Sunlit UK accountancy consultancy desk with bound audit report" class="w-full h-56 lg:h-64 object-cover">
                     <div class="p-6 flex flex-col gap-4">
                         <div class="flex items-center justify-between gap-2 border-b border-outline pb-3">
                             <span class="font-body text-label-sm uppercase text-rust-action">Deliverable Preview</span>
@@ -169,7 +169,7 @@
 
             <div class="lg:col-span-6">
                 <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHttuNSGmC7f9uK3rhx3ccv8poNLScU9NqkhtUc31W5rZm07PgyrVv4ikLfHHHDb4SuLzhKHa5_tCtYsXnMcArKmTyKOCdv03tE14NWxdggzHNnQ6nTmKAFyV3vKglnhZGSILnhF4HnipVRqUNx4ua_oTEC6HO89bIQKUgFBzC96BWKThvjXeodTdk_v6IQGmoqnCExHTFpgIK2Ja0Doxmis1IjWlU_i3XkZVLmpP-x_STPfOdSIhTXiD-NyCcNGwE" alt="Consultants reviewing accountancy practice workflow documentation" class="w-full h-64 lg:h-80 object-cover">
+                    <img src="{{ asset('images/workflow-review.jpg') }}" alt="Consultants reviewing accountancy practice workflow documentation" class="w-full h-64 lg:h-80 object-cover">
                     <div class="p-5 lg:p-6 border-t border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                         <span class="font-body text-body-sm text-muted">No system credentials required during the audit phase.</span>
                         <span class="font-mono text-mono-sm text-rust-action shrink-0">NO RETAINER REQUIRED</span>
