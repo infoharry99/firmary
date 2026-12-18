@@ -16,6 +16,8 @@
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="robots" content="{{ $metaRobots }}">
+    <meta name="googlebot" content="{{ $metaRobots }}">
+    <meta name="bingbot" content="{{ $metaRobots }}">
     <meta name="author" content="Firmery (Azeem Automations Ltd.)">
     <meta name="theme-color" content="#141D31">
     <meta name="geo.region" content="GB">
@@ -24,6 +26,7 @@
     <link rel="alternate" hreflang="en-GB" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ url('/llms.txt') }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
@@ -37,6 +40,9 @@
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="Firmery — Business Automation Consultancy for UK Accountancy Practices">
 
     <!-- Twitter Card -->
@@ -86,9 +92,21 @@
                         'opens' => '09:00',
                         'closes' => '18:00',
                     ],
-                    'sameAs' => [
-                        'https://linkedin.com',
-                        'https://x.com',
+                    'contactPoint' => [
+                        '@type' => 'ContactPoint',
+                        'telephone' => '+44-20-4600-7602',
+                        'email' => 'azeem@firmery.co.uk',
+                        'contactType' => 'customer service',
+                        'areaServed' => 'GB',
+                        'availableLanguage' => ['English'],
+                    ],
+                    'knowsAbout' => [
+                        'UK Accountancy Practice Automation',
+                        'Practice Automation Audit',
+                        'Workflow Assessment',
+                        'Hours-Leakage Analysis',
+                        'Client Onboarding Automation',
+                        'Document Chasing Workflows',
                     ],
                 ],
                 [

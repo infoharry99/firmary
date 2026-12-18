@@ -3,6 +3,30 @@
 @section('title', 'Contact Firmery')
 @section('meta_description', 'Contact Firmery (020 4600 7602 · azeem@firmery.co.uk) to request a Practice Automation Audit invoice or arrange a free 20-minute Discovery Call.')
 
+@push('schema')
+@php
+    $contactSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'ContactPage',
+                'name' => 'Contact Firmery',
+                'url' => route('contact.show'),
+                'mainEntity' => ['@id' => url('/') . '#organization'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Contact', 'item' => route('contact.show')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($contactSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-5 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

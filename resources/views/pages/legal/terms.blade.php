@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terms & Conditions — Firmery')
+@section('meta_description', 'Terms & Conditions for Firmery Practice Automation Audits: scope, invoicing, non-refundability, 30-day audit credit, and estimates.')
 
 @section('content')
     <section class="py-12 lg:py-16">

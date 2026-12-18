@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Cookie Policy — Firmery')
+@section('meta_description', 'Cookie Policy for Firmery (firmery.co.uk): essential session and CSRF security cookies used on the website.')
 
 @section('content')
     <section class="py-12 lg:py-16">

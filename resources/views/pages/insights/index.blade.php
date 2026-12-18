@@ -3,6 +3,38 @@
 @section('title', 'Insights — Firmery')
 @section('meta_description', 'Practical guides and insights for UK accountancy practices on workflow optimisation, document chasing, client onboarding, and automation prioritisation.')
 
+@push('schema')
+@php
+    $insightsSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'CollectionPage',
+                'name' => 'Insights for UK Accountancy Practices',
+                'url' => route('insights.index'),
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'itemListElement' => $articles->values()->map(fn ($article, $idx) => [
+                        '@type' => 'ListItem',
+                        'position' => $idx + 1,
+                        'name' => $article->title,
+                        'url' => route('insights.show', $article->slug),
+                    ])->all(),
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Insights', 'item' => route('insights.index')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($insightsSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-5 lg:px-6 flex flex-col gap-6">

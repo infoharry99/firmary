@@ -57,7 +57,7 @@
                 </div>
             </header>
 
-            <img src="{{ asset('images/workflow-review.jpg') }}" alt="Consultants reviewing accountancy practice workflows" class="w-full h-64 lg:h-80 object-cover rounded-lg border border-outline">
+            <img src="{{ asset('images/workflow-review.jpg') }}" alt="Consultants reviewing accountancy practice workflows" width="1200" height="800" loading="eager" decoding="async" class="w-full h-64 lg:h-80 object-cover rounded-lg border border-outline">
 
             <div class="flex flex-col gap-6 max-w-prose">
                 @foreach ($article->sections as $section)

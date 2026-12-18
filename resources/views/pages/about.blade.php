@@ -4,6 +4,30 @@
 @section('meta_description', 'Firmery (Azeem Automations Ltd.) is a specialist UK business automation consultancy for accountancy practices, using an audit-first methodology.')
 @section('og_image', asset('images/workflow-review.jpg'))
 
+@push('schema')
+@php
+    $aboutSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'AboutPage',
+                'name' => 'About Firmery',
+                'url' => route('about'),
+                'mainEntity' => ['@id' => url('/') . '#organization'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'About Firmery', 'item' => route('about')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($aboutSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <!-- HERO -->
     <section class="bg-surface border-b border-outline py-12 lg:py-16">
@@ -21,7 +45,7 @@
                 </div>
                 <div class="lg:col-span-5">
                     <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/workflow-review.jpg') }}" alt="Firmery consultancy workflow review session" class="w-full h-64 object-cover">
+                        <img src="{{ asset('images/workflow-review.jpg') }}" alt="Firmery consultancy workflow review session" width="1200" height="800" loading="eager" decoding="async" class="w-full h-64 object-cover">
                     </div>
                 </div>
             </div>

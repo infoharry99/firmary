@@ -9,14 +9,17 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
+        $heroImg = asset('images/hero-desk.jpg');
+        $workflowImg = asset('images/workflow-review.jpg');
+
         $staticUrls = [
-            ['loc' => route('home'), 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['loc' => route('audit'), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => route('home'), 'changefreq' => 'weekly', 'priority' => '1.0', 'image' => $heroImg, 'image_title' => 'Firmery UK Accountancy Automation Consultancy'],
+            ['loc' => route('audit'), 'changefreq' => 'weekly', 'priority' => '0.9', 'image' => $workflowImg, 'image_title' => 'Practice Automation Audit'],
             ['loc' => route('pricing'), 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => route('services'), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => route('how-it-works'), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => route('calculator'), 'changefreq' => 'monthly', 'priority' => '0.8'],
-            ['loc' => route('about'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+            ['loc' => route('about'), 'changefreq' => 'monthly', 'priority' => '0.7', 'image' => $workflowImg, 'image_title' => 'About Firmery'],
             ['loc' => route('insights.index'), 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => route('discovery-call'), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => route('contact.show'), 'changefreq' => 'monthly', 'priority' => '0.7'],
@@ -29,7 +32,7 @@ class SeoController extends Controller
             ->latest('published_at')
             ->get();
 
-        $xml = view('seo.sitemap', compact('staticUrls', 'insights'))->render();
+        $xml = view('seo.sitemap', compact('staticUrls', 'insights', 'workflowImg'))->render();
 
         return response($xml, 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
@@ -41,11 +44,21 @@ class SeoController extends Controller
         $lines = [
             'User-agent: *',
             'Allow: /',
+            'Allow: /llms.txt',
+            'Allow: /llms-full.txt',
+            'Allow: /sitemap.xml',
             'Disallow: /admin',
             'Disallow: /migrate',
             'Disallow: /seed',
             '',
-            '# AI & LLM Crawlers (GEO / AIO / AGO)',
+            '# Search Engines (Google & Bing)',
+            'User-agent: Googlebot',
+            'Allow: /',
+            '',
+            'User-agent: Bingbot',
+            'Allow: /',
+            '',
+            '# AI & LLM Crawlers (ChatGPT, Gemini, Claude, Perplexity, Meta, Common Crawl)',
             'User-agent: GPTBot',
             'Allow: /',
             '',
@@ -58,6 +71,9 @@ class SeoController extends Controller
             'User-agent: ClaudeBot',
             'Allow: /',
             '',
+            'User-agent: anthropic-ai',
+            'Allow: /',
+            '',
             'User-agent: PerplexityBot',
             'Allow: /',
             '',
@@ -65,6 +81,18 @@ class SeoController extends Controller
             'Allow: /',
             '',
             'User-agent: Applebot-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Meta-ExternalAgent',
+            'Allow: /',
+            '',
+            'User-agent: CCBot',
+            'Allow: /',
+            '',
+            'User-agent: DuckAssistBot',
+            'Allow: /',
+            '',
+            'User-agent: cohere-ai',
             'Allow: /',
             '',
             'User-agent: Amazonbot',

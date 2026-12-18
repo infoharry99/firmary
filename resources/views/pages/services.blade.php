@@ -3,6 +3,41 @@
 @section('title', 'Services — Firmery')
 @section('meta_description', 'Firmery consulting services for UK accountancy practices: Workflow Assessment, Hours-Leakage Analysis, Automation Opportunity Ranking, and Automation Roadmaps.')
 
+@push('schema')
+@php
+    $servicesSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Service',
+                'name' => 'Accountancy Workflow Assessment & Automation Consulting',
+                'provider' => ['@id' => url('/') . '#organization'],
+                'areaServed' => 'United Kingdom',
+                'hasOfferCatalog' => [
+                    '@type' => 'OfferCatalog',
+                    'name' => 'Firmery Consulting Services',
+                    'itemListElement' => [
+                        ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Workflow Assessment']],
+                        ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Hours-Leakage Analysis']],
+                        ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Automation Opportunity Ranking']],
+                        ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Automation Roadmap']],
+                        ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Automation Setup & Ongoing Support']],
+                    ],
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => route('services')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($servicesSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <!-- HERO -->
     <section class="bg-surface border-b border-outline py-12 lg:py-16">

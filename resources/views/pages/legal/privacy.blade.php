@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Privacy Policy — Firmery')
+@section('meta_description', 'Privacy Policy for Firmery (Azeem Automations Ltd.): how we collect, use, and protect your UK accountancy enquiry data under UK GDPR.')
 
 @section('content')
     <section class="py-12 lg:py-16">

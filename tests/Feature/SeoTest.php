@@ -18,10 +18,26 @@ class SeoTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('rel="canonical"', false);
         $response->assertSee('name="description"', false);
+        $response->assertSee('name="googlebot"', false);
+        $response->assertSee('name="bingbot"', false);
         $response->assertSee('property="og:title"', false);
+        $response->assertSee('property="og:image:width"', false);
         $response->assertSee('favicon.svg', false);
         $response->assertSee('"@type":"ProfessionalService"', false);
+        $response->assertSee('"knowsAbout"', false);
         $response->assertSee('"@type":"FAQPage"', false);
+    }
+
+    public function test_secondary_pages_include_structured_schema_graphs(): void
+    {
+        $this->seed(InsightSeeder::class);
+
+        $this->get('/about')->assertStatus(200)->assertSee('"@type":"AboutPage"', false)->assertSee('"@type":"BreadcrumbList"', false);
+        $this->get('/services')->assertStatus(200)->assertSee('"@type":"Service"', false)->assertSee('"@type":"BreadcrumbList"', false);
+        $this->get('/how-it-works')->assertStatus(200)->assertSee('"@type":"HowTo"', false)->assertSee('"@type":"BreadcrumbList"', false);
+        $this->get('/contact')->assertStatus(200)->assertSee('"@type":"ContactPage"', false)->assertSee('"@type":"BreadcrumbList"', false);
+        $this->get('/insights')->assertStatus(200)->assertSee('"@type":"CollectionPage"', false)->assertSee('"@type":"ItemList"', false);
+        $this->get('/hours-audit-calculator')->assertStatus(200)->assertSee('"@type":"WebApplication"', false);
     }
 
     public function test_sitemap_xml_lists_public_routes_and_published_insights(): void
@@ -44,6 +60,7 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('application/xml', $response->headers->get('Content-Type'));
         $response->assertSee('/practice-automation-audit', false);
         $response->assertSee('/hours-audit-calculator', false);
+        $response->assertSee('<image:image>', false);
         $response->assertSee('/insights/five-administrative-workflows-accountancy-practices-should-review', false);
         $response->assertDontSee('internal-draft-article', false);
     }
@@ -55,10 +72,14 @@ class SeoTest extends TestCase
         $response->assertStatus(200);
         $this->assertStringContainsString('text/plain', $response->headers->get('Content-Type'));
         $response->assertSee('Disallow: /admin', false);
+        $response->assertSee('User-agent: Googlebot', false);
+        $response->assertSee('User-agent: Bingbot', false);
         $response->assertSee('User-agent: GPTBot', false);
         $response->assertSee('User-agent: ClaudeBot', false);
         $response->assertSee('User-agent: PerplexityBot', false);
         $response->assertSee('User-agent: Google-Extended', false);
+        $response->assertSee('User-agent: CCBot', false);
+        $response->assertSee('User-agent: Meta-ExternalAgent', false);
         $response->assertSee('Sitemap:', false);
         $response->assertSee('LLMs:', false);
     }
@@ -72,6 +93,10 @@ class SeoTest extends TestCase
             ->assertSee('# Firmery', false)
             ->assertSee('Practice Automation Audit', false)
             ->assertSee('£997', false);
+
+        $this->get('/.well-known/llms.txt')
+            ->assertStatus(200)
+            ->assertSee('# Firmery', false);
 
         $this->get('/llms-full.txt')
             ->assertStatus(200)

@@ -68,7 +68,7 @@
             <!-- RIGHT COLUMN: EDITORIAL IMAGE + AUDIT REPORT PREVIEW -->
             <div class="lg:col-span-5 flex flex-col gap-4">
                 <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                    <img src="{{ asset('images/hero-desk.jpg') }}" alt="Sunlit UK accountancy consultancy desk with bound audit report" class="w-full h-56 lg:h-64 object-cover">
+                    <img src="{{ asset('images/hero-desk.jpg') }}" alt="Sunlit UK accountancy consultancy desk with bound audit report" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" class="w-full h-56 lg:h-64 object-cover">
                     <div class="p-6 flex flex-col gap-4">
                         <div class="flex items-center justify-between gap-2 border-b border-outline pb-3">
                             <span class="font-body text-label-sm uppercase text-rust-action">Deliverable Preview</span>
@@ -194,7 +194,7 @@
 
             <div class="lg:col-span-6">
                 <div class="bg-surface-elevated border border-outline rounded-lg overflow-hidden">
-                    <img src="{{ asset('images/workflow-review.jpg') }}" alt="Consultants reviewing accountancy practice workflow documentation" class="w-full h-64 lg:h-80 object-cover">
+                    <img src="{{ asset('images/workflow-review.jpg') }}" alt="Consultants reviewing accountancy practice workflow documentation" width="1200" height="800" loading="lazy" decoding="async" class="w-full h-64 lg:h-80 object-cover">
                     <div class="p-5 lg:p-6 border-t border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                         <span class="font-body text-body-sm text-muted">No system credentials required during the audit phase.</span>
                         <span class="font-mono text-mono-sm text-rust-action shrink-0">NO RETAINER REQUIRED</span>

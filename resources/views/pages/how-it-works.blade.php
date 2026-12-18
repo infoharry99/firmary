@@ -3,6 +3,35 @@
 @section('title', 'How It Works — Firmery')
 @section('meta_description', 'See how Firmery\'s four-stage Practice Automation Audit works: Book & Pay, 90-Minute Structured Interview, 3–4 Page PDF Report in 5 working days, and 30-Minute Walkthrough.')
 
+@push('schema')
+@php
+    $howSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'HowTo',
+                'name' => 'How the Firmery Practice Automation Audit Works',
+                'description' => 'Four-stage structured workflow assessment for UK accountancy practices.',
+                'step' => [
+                    ['@type' => 'HowToStep', 'position' => 1, 'name' => 'Book & Pay', 'text' => 'Select Starter, Pro, or Scale tier, receive an invoice, and pay prior to scheduling.'],
+                    ['@type' => 'HowToStep', 'position' => 2, 'name' => 'Interview', 'text' => '90-minute structured video interview with managing partner and operations lead.'],
+                    ['@type' => 'HowToStep', 'position' => 3, 'name' => 'Deliverable', 'text' => 'Receive your 3–4 page written PDF audit report within five working days.'],
+                    ['@type' => 'HowToStep', 'position' => 4, 'name' => 'Walkthrough', 'text' => '30-minute video or phone call to review findings and discuss next steps.'],
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'How It Works', 'item' => route('how-it-works')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($howSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <section class="bg-surface border-b border-outline py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-5 lg:px-6 flex flex-col gap-6">

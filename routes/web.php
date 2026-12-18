@@ -37,6 +37,7 @@ Route::get('/cookie-policy', [PageController::class, 'cookies'])->name('cookies'
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
+Route::get('/.well-known/llms.txt', [SeoController::class, 'llms'])->name('seo.llms-well-known');
 Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('seo.llms-full');
 
 Route::get('/migrate', function (Request $request) {
